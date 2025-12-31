@@ -1,7 +1,15 @@
+using Microsoft.EntityFrameworkCore;
+using OldApps.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<OldAppsDbContext>(options =>
+{
+    options.UseSqlServer(builder.Configuration.GetConnectionString("oldappdata"));
+});
 
 var app = builder.Build();
 
